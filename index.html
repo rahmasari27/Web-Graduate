@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Graduation Cici Kapten Shania Gracia</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --black: #0A0A0A;
+    --dark-gray: #1A1A1A;
+    --accent-purple: #9D4EDD;
+    --soft-purple: #CDB4DB;
+    --soft-purple-dark: #B185DB;
+    --text-light: #E0AAFF;
+    --gradient-accent: linear-gradient(135deg, #9D4EDD, #7B2CBF);
+    --soft-white: rgba(230, 220, 255, 0.95);
+    --light-purple-bg: #f5f0ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+    background: var(--gradient-accent);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ===== ANIMASI TEKS ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.hero-subtitle {
+    animation: fadeInUp 1.5s ease-out 0.3s both;
+}
+
+.hero-button {
+    animation: fadeInUp 1.5s ease-out 0.6s both;
+}
+
+/* ===== ENVELOPE SCREEN ===== */
+.password-screen {
+    position: fixed;
+    inset: 0;
+    background: url('assets/background.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity .6s, visibility .6s;
+}
+
+.password-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,.75);
+}
+
+.password-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.envelope-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+/* ===== ENVELOPE ===== */
+.envelope {
+    width: 230px;
+    height: 150px;
+    margin: auto;
+    cursor: pointer;
+    position: relative;
+    transition: transform .4s ease;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-body {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--soft-purple);
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.envelope-top {
+    position: absolute;
+    top: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-bottom: 75px solid var(--soft-purple-dark);
+    transform-origin: top;
+    transition: .6s ease;
+    z-index: 3;
+}
+
+/* ===== LETTER ===== */
+.envelope-letter {
+    position: absolute;
+    top: 25px;
+    left: 10px;
+    width: 210px;
+    height: 110px;
+    background: #F8F0FC;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6A0572;
+    font-weight: 600;
+    z-index: 2;
+    transition: .6s ease;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.envelope.open .envelope-top {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .envelope-letter {
+    opacity: 1;
+    transform: translateY(-70px);
+}
+
+.password-title {
+    font-size: 2rem;
+    margin-top: 25px;
+}
+
+.password-subtitle {
+    color: #ccc;
+    margin-top: 10px;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    display: none;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.main-content.visible {
+    display: block;
+    opacity: 1;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: url('assets/background.jpg') center/cover no-repeat;
+}
+
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,.7);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    max-width: 90%;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    margin-bottom: 30px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    padding: 12px 32px;
+    border-radius: 30px;
+    background: var(--gradient-accent);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===== ABOUT ===== */
+.about {
+    padding: 100px 40px;
+    position: relative;
+}
+
+.about-bg {
+    position: absolute;
+    inset: 0;
+    background: url('assets/background.jpg') center/cover no-repeat;
+    z-index: -1;
+}
+
+.about-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,.7);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.about-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-slider {
+    width: 420px;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,.4);
+    position: relative;
+}
+
+.slides-container {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    /* Mengembalikan ke min-width untuk memastikan hanya satu slide yang terlihat */
+    min-width: 100%;
+    height: 100%;
+    /* Menggunakan object-fit: contain agar gambar tidak terpotong */
+    object-fit: contain;
+    /* Menambahkan background untuk area kosong jika gambar tidak memenuhi slider */
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Slider Controls */
+.slider-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.slider-dot.active {
+    background-color: var(--accent-purple);
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.slider-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.slider-btn:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.about-content {
+    max-width: 650px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.about-content h3 {
+    color: var(--accent-purple);
+    margin-bottom: 20px;
+}
+
+/* Menambahkan jarak antara teks dan tombol */
+.about-content p {
+    margin-bottom: 30px;
+}
+
+/* ===== GAME SECTION ===== */
+.game-section {
+    padding: 100px 20px;
+    position: relative;
+    display: none;
+}
+
+.game-section.visible {
+    display: block;
+}
+
+.game-bg {
+    position: absolute;
+    inset: 0;
+    background: url('assets/background.jpg') center/cover no-repeat;
+    z-index: -1;
+}
+
+.game-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,.7);
+}
+
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.game-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.game-subtitle {
+    margin-bottom: 30px;
+    color: #ccc;
+}
+
+.memory-game {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 500px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.memory-card {
+    width: 100%;
+    height: 80px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+}
+
+.memory-card.flip {
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+    animation: matchPulse 0.5s;
+}
+
+@keyframes matchPulse {
+    0% { transform: scale(1) rotateY(180deg); }
+    50% { transform: scale(1.1) rotateY(180deg); }
+    100% { transform: scale(1) rotateY(180deg); }
+}
+
+.front-face,
+.back-face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    border-radius: 10px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+.front-face {
+    background: var(--gradient-accent);
+    transform: rotateY(180deg);
+}
+
+.back-face {
+    background: var(--soft-purple);
+    border: 2px solid var(--accent-purple);
+}
+
+.game-complete-message {
+    display: none;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.game-complete-message.visible {
+    display: block;
+}
+
+.continue-btn {
+    margin-top: 20px;
+    padding: 12px 32px;
+    border-radius: 30px;
+    background: var(--gradient-accent);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.continue-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ===== TRANSITION SCREEN ===== */
+.transition-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease, visibility 1.5s ease;
+}
+
+.transition-screen.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.blinding-star {
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle, var(--soft-white) 0%, var(--soft-purple) 50%, var(--accent-purple) 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 20px 10px rgba(230, 220, 255, 0.8);
+    opacity: 0;
+    animation: starExpand 3.5s ease-out forwards;
+}
+
+@keyframes starExpand {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    10% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(100);
+        opacity: 1;
+        background: radial-gradient(circle, var(--soft-white) 0%, var(--soft-purple) 40%, var(--accent-purple) 70%, transparent 100%);
+        box-shadow: 0 0 100px 50px rgba(230, 220, 255, 1);
+    }
+    100% {
+        transform: scale(100);
+        opacity: 0;
+    }
+}
+
+/* ===== LETTER SECTION ===== */
+.letter-section {
+    padding: 100px 20px;
+    position: relative;
+    display: none;
+    transform: translateY(50px);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.letter-section.visible {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.letter-bg {
+    position: absolute;
+    inset: 0;
+    background: url('assets/background.jpg') center/cover no-repeat;
+    z-index: -1;
+}
+
+.letter-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(10,10,10,.8);
+}
+
+.letter-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--light-purple-bg);
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    color: #553a7a;
+    border: 1px solid var(--soft-purple);
+}
+
+.letter-title {
+    font-family: 'Georgia', serif;
+    font-size: 2rem;
+    color: var(--accent-purple);
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--soft-purple);
+    padding-bottom: 15px;
+}
+
+.letter-content p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-align: justify;
+    min-height: 1.8em; /* Ensure height doesn't collapse when empty */
+}
+
+/* Typing cursor effect */
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background-color: var(--accent-purple);
+    animation: blink 1s infinite;
+    vertical-align: text-bottom;
+    margin-left: 2px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.letter-signature {
+    text-align: right !important;
+    margin-top: 40px;
+    font-style: italic;
+    color: #6a4c93;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: var(--dark-gray);
+}
+
+/* ===== 🌸 SMOOTH VERTICAL SAKURA ===== */
+.sakura {
+    position: fixed;
+    top: -40px;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, #ffe4f2, #f4a6c1);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.9;
+    animation: sakura-fall linear;
+}
+
+@keyframes sakura-fall {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(45deg);
+        opacity: 0.9;
+    }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* Tablet (768px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+    
+    .section-title {
+        font-size: 2.2rem;
+    }
+    
+    .about-slider {
+        width: 380px;
+        height: 380px;
+    }
+    
+    .memory-game {
+        max-width: 450px;
+        gap: 8px;
+    }
+    
+    .memory-card {
+        height: 75px;
+    }
+    
+    .front-face, .back-face {
+        font-size: 1.6rem;
+    }
+    
+    .letter-container {
+        padding: 40px;
+        max-width: 700px;
+    }
+    
+    .letter-title {
+        font-size: 1.8rem;
+    }
+    
+    .letter-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+        max-width: 90%;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+    
+    .about {
+        padding: 60px 20px;
+    }
+    
+    .about-container {
+        gap: 30px;
+    }
+    
+    .about-slider {
+        width: 320px;
+        height: 320px;
+    }
+    
+    .about-content {
+        max-width: 90%;
+    }
+    
+    .about-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .about-content p {
+        font-size: 1rem;
+    }
+    
+    .game-section {
+        padding: 60px 15px;
+    }
+    
+    .game-title {
+        font-size: 2rem;
+    }
+    
+    .game-subtitle {
+        font-size: 1rem;
+    }
+    
+    .memory-game {
+        max-width: 300px;
+        gap: 6px;
+    }
+    
+    .memory-card {
+        height: 70px;
+    }
+    
+    .front-face, .back-face {
+        font-size: 1.4rem;
+    }
+    
+    .letter-section {
+        padding: 60px 15px;
+    }
+    
+    .letter-container {
+        padding: 30px 20px;
+        max-width: 90%;
+    }
+    
+    .letter-title {
+        font-size: 1.6rem;
+        margin-bottom: 20px;
+    }
+    
+    .letter-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+    
+    .btn {
+        padding: 10px 24px;
+        font-size: 0.9rem;
+    }
+    
+    .slider-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .slider-dot {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .password-title {
+        font-size: 1.8rem;
+    }
+    
+    .envelope {
+        width: 200px;
+        height: 130px;
+    }
+    
+    .envelope-top {
+        border-left-width: 100px;
+        border-right-width: 100px;
+        border-bottom-width: 65px;
+    }
+    
+    .envelope-letter {
+        width: 180px;
+        height: 90px;
+        top: 20px;
+        left: 10px;
+    }
+}
+
+/* Small Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+    
+    .about-slider {
+        width: 280px;
+        height: 280px;
+    }
+    
+    .memory-game {
+        max-width: 280px;
+        gap: 5px;
+    }
+    
+    .memory-card {
+        height: 65px;
+    }
+    
+    .front-face, .back-face {
+        font-size: 1.2rem;
+    }
+    
+    .letter-title {
+        font-size: 1.4rem;
+    }
+    
+    .letter-content p {
+        font-size: 0.9rem;
+    }
+    
+    .game-complete-message h3 {
+        font-size: 1.2rem;
+    }
+    
+    .game-complete-message p {
+        font-size: 0.9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE -->
+<div class="password-screen" id="passwordScreen">
+    <div class="envelope-container">
+        <div class="envelope" id="openEnvelope">
+            <div class="envelope-top"></div>
+            <div class="envelope-body"></div>
+            <div class="envelope-letter">
+                <p>Untuk<br>Ci Gracia</p>
+            </div>
+        </div>
+        <h2 class="password-title gradient-text">Sebuah Pesan Kecil</h2>
+        <p class="password-subtitle">Klik amplop untuk melanjutkan</p>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-content" id="mainContent">
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <h1 class="gradient-text hero-title">Happy Graduation<br>Cici Kapten Shania Gracia</h1>
+        <p class="hero-subtitle">Senyummu terekam jelas dalam ingatan kami seperti foto dengan sejuta warna. Namaku Gracia, always smile! Sekali lagi? Gracia!</p>
+        <a href="#about" class="btn hero-button" id="viewJourneyBtn">Lanjut</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <div class="about-bg"></div>
+    <h2 class="section-title gradient-text"></h2>
+    <div class="about-container">
+        <div class="about-slider">
+            <div class="slides-container" id="slidesContainer">
+                <img src="assets/4147d52f13feeef8ddf676c93231ff6e.jpg" class="slide">
+                <img src="assets/0d25e74de17df735c11a71af020ed858.jpg" class="slide">
+                <img src="assets/77a50f8d79b7eb6e1e7e34c335e13ae4.jpg" class="slide">
+                <img src="assets/85bbf1cde7b1283ba94d857aa74c3716.jpg" class="slide">
+                <img src="assets/32e20cf3c33d71327b9a6b0c619da1e5.jpg" class="slide">
+                <img src="assets/b372b4494168b076d8fbd1ea535b526a.jpg" class="slide">
+                <img src="assets/665c06a4e45285252aad5834b208fa5f.jpg" class="slide">
+                <img src="assets/gracia.jpg" class="slide">
+                <img src="assets/f23311a125dc464e13fedc2e32f1ccf9.jpg" class="slide">
+                <img src="assets/0ce95e88a78277913e1ae7ac287baaa8.jpg" class="slide">
+                <img src="assets/GxbQ0V1awAAzFdj.jpg" class="slide">
+                <img src="assets/f920eee020d55f4889902d9c6968f8c1.jpg" class="slide">
+                <img src="assets/upload_ed06b97e71a9d8b026de1990501c3caf_69c039c9-685e-4852-b278-610118546820.avif" class="slide">
+                <img src="assets/98ca1fc1-9f6a-4b46-a519-941c80a1633d.jpg" class="slide">
+                <img src="assets/514dfcdf-33d3-4bde-bd7c-bdb93cf7ed99.jpg" class="slide">
+                <img src="assets/a4651d98-f307-43e4-8eed-f357bf00fc7a.jpg" class="slide">
+            </div>
+            <div class="slider-nav">
+                <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="slider-controls" id="sliderDots"></div>
+        </div>
+        <div class="about-content">
+            <h3>Perjalanan Singkat</h3>
+            <p>
+               Shania Gracia memulai perjalanannya bersama JKT48 setelah bergabung sebagai anggota Generasi 3 pada tahun 2014. Seiring waktu, ia menjalani berbagai tahap, mulai dari masa trainee hingga menjadi bagian dari JKT48 New Era. Sejak pertama kali dipercaya masuk dalam jajaran senbatsu, Gracia terus menunjukkan konsistensi dan dedikasi dalam setiap kesempatan yang dijalani. Kepercayaan yang diberikan kepadanya tercermin melalui peran kepemimpinan, baik sebagai kapten tim maupun sebagai Kapten JKT48. Pada akhirnya, perjalanan tersebut ditutup dengan pengumuman kelulusan, sebagai penanda selesainya satu bab yang penuh makna dalam perjalanan bersama JKT48.
+            </p>
+            <a href="#game" class="btn" id="playGameBtn">Mainkan Game</a>
+        </div>
+    </div>
+</section>
+
+<!-- GAME SECTION -->
+<section class="game-section" id="game">
+    <div class="game-bg"></div>
+    <div class="game-container">
+        <h2 class="section-title gradient-text">Memory Game</h2>
+        <p class="game-subtitle">Cocokkan semua emoji makanan untuk membuka pesan spesial!</p>
+        
+        <div class="memory-game" id="memoryGame">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+        
+        <div class="game-complete-message" id="gameCompleteMessage">
+            <h3 class="gradient-text">Selamat! Kamu berhasil menyelesaikan game!</h3>
+            <p>Pesan spesial untuk Gracia sudah terbuka</p>
+            <button class="continue-btn" id="continueToLetterBtn">Buka Surat</button>
+        </div>
+    </div>
+</section>
+
+<!-- TRANSITION SCREEN -->
+<div class="transition-screen" id="transitionScreen">
+    <div class="blinding-star"></div>
+</div>
+
+<!-- LETTER SECTION -->
+<section class="letter-section" id="letter">
+    <div class="letter-bg"></div>
+    <div class="letter-container">
+        <h2 class="letter-title">Pesan Untuk Ci Gracia</h2>
+        <div class="letter-content" id="letterContent">
+            <!-- Content will be added by JavaScript with typewriter effect -->
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 | By Nars27 |</p>
+</footer>
+</div>
+
+<script>
+const envelope = document.getElementById('openEnvelope');
+const passwordScreen = document.getElementById('passwordScreen');
+const mainContent = document.getElementById('mainContent');
+const viewJourneyBtn = document.getElementById('viewJourneyBtn');
+const playGameBtn = document.getElementById('playGameBtn');
+const gameSection = document.getElementById('game');
+const letterSection = document.getElementById('letter');
+const continueToLetterBtn = document.getElementById('continueToLetterBtn');
+const transitionScreen = document.getElementById('transitionScreen');
+const letterContent = document.getElementById('letterContent');
+
+let sakuraInterval = null;
+
+function createSakura() {
+    const sakura = document.createElement('div');
+    sakura.className = 'sakura';
+
+    /* posisi random horizontal */
+    sakura.style.left = Math.random() * window.innerWidth + 'px';
+
+    /* ukuran natural */
+    const size = Math.random() * 6 + 10;
+    sakura.style.width = sakura.style.height = size + 'px';
+
+    /* durasi jatuh smooth */
+    const fallDuration = Math.random() * 3 + 7; // 7–10 detik
+    sakura.style.animationDuration = `${fallDuration}s`;
+
+    document.body.appendChild(sakura);
+
+    setTimeout(() => sakura.remove(), fallDuration * 1000);
+}
+
+envelope.addEventListener('click', () => {
+    envelope.classList.add('open');
+
+    setTimeout(() => {
+        passwordScreen.classList.add('hidden');
+        mainContent.classList.add('visible');
+
+        /* 🌸 mulai pas halaman Happy Graduation tampil */
+        if (!sakuraInterval) {
+            createSakura(); // langsung jatuh 1
+            sakuraInterval = setInterval(createSakura, 350);
+        }
+    }, 800);
+});
+
+// Smooth scrolling for the "Lihat Perjalanan" button
+viewJourneyBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('about').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Slider functionality
+const slidesContainer = document.getElementById('slidesContainer');
+const slides = document.querySelectorAll('.slide');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const sliderDots = document.getElementById('sliderDots');
+
+let currentSlide = 0;
+const totalSlides = slides.length;
+let slideInterval;
+
+// Create dots
+for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('slider-dot');
+    if (i === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => {
+        currentSlide = i;
+        updateSlider();
+        resetInterval();
+    });
+    sliderDots.appendChild(dot);
+}
+
+const dots = document.querySelectorAll('.slider-dot');
+
+function updateSlider() {
+    slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    // Update dots
+    dots.forEach((dot, index) => {
+        if (index === currentSlide) {
+            dot.classList.add('active');
+        } else {
+            dot.classList.remove('active');
+        }
+    });
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % totalSlides;
+    updateSlider();
+}
+
+function prevSlide() {
+    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+    updateSlider();
+}
+
+function resetInterval() {
+    clearInterval(slideInterval);
+    startAutoSlide();
+}
+
+function startAutoSlide() {
+    slideInterval = setInterval(nextSlide, 4000); // Change slide every 4 seconds
+}
+
+// Event listeners for buttons
+nextBtn.addEventListener('click', () => {
+    nextSlide();
+    resetInterval();
+});
+
+prevBtn.addEventListener('click', () => {
+    prevSlide();
+    resetInterval();
+});
+
+// Start auto-slide
+startAutoSlide();
+
+// Game functionality
+playGameBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    gameSection.classList.add('visible');
+    document.getElementById('game').scrollIntoView({ behavior: 'smooth' });
+    if (!gameInitialized) {
+        initializeGame();
+        gameInitialized = true;
+    }
+});
+
+// Memory Game
+const memoryGame = document.getElementById('memoryGame');
+const gameCompleteMessage = document.getElementById('gameCompleteMessage');
+
+const foodEmojis = ['🥠', '🍱', '🍥', '🍢', '🍙', '🥮', '🍣', '🍤'];
+let cards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+let gameInitialized = false;
+
+function initializeGame() {
+    // Create pairs of cards
+    const cardPairs = [...foodEmojis, ...foodEmojis];
+    
+    // Shuffle cards
+    shuffleArray(cardPairs);
+    
+    // Create card elements
+    cardPairs.forEach((emoji, index) => {
+        const card = document.createElement('div');
+        card.classList.add('memory-card');
+        card.dataset.emoji = emoji;
+        
+        const frontFace = document.createElement('div');
+        frontFace.classList.add('front-face');
+        frontFace.textContent = emoji;
+        
+        const backFace = document.createElement('div');
+        backFace.classList.add('back-face');
+        backFace.innerHTML = '<i class="fas fa-question"></i>';
+        
+        card.appendChild(frontFace);
+        card.appendChild(backFace);
+        
+        card.addEventListener('click', flipCard);
+        
+        memoryGame.appendChild(card);
+        cards.push(card);
+    });
+}
+
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function flipCard() {
+    // Prevent flipping if already flipped or if two cards are already flipped
+    if (flippedCards.length >= 2) return;
+    if (this.classList.contains('flip')) return;
+    
+    // Flip the card
+    this.classList.add('flip');
+    flippedCards.push(this);
+    
+    // Check for match when two cards are flipped
+    if (flippedCards.length === 2) {
+        if (flippedCards[0].dataset.emoji === flippedCards[1].dataset.emoji) {
+            // Match found
+            flippedCards[0].classList.add('matched');
+            flippedCards[1].classList.add('matched');
+            flippedCards = [];
+            matchedPairs++;
+            
+            // Check if game is complete
+            if (matchedPairs === foodEmojis.length) {
+                setTimeout(() => {
+                    gameComplete();
+                }, 500);
+            }
+        } else {
+            // No match, flip cards back after a delay
+            setTimeout(() => {
+                flippedCards[0].classList.remove('flip');
+                flippedCards[1].classList.remove('flip');
+                flippedCards = [];
+            }, 1000);
+        }
+    }
+}
+
+function gameComplete() {
+    // Freeze all cards for 0.5 seconds
+    cards.forEach(card => {
+        card.style.pointerEvents = 'none';
+    });
+    
+    // Start fade out transition after 0.5 seconds
+    setTimeout(() => {
+        // Fade out game section
+        gameSection.style.opacity = '0';
+        gameSection.style.transition = 'opacity 1.5s ease';
+        
+        // Show transition screen after fade out
+        setTimeout(() => {
+            gameSection.style.display = 'none';
+            transitionScreen.classList.add('visible');
+            
+            // Reset and trigger star animation
+            const star = transitionScreen.querySelector('.blinding-star');
+            star.style.animation = 'none';
+            star.offsetHeight; // Trigger reflow
+            star.style.animation = 'starExpand 3.5s ease-out forwards';
+            
+            // After transition, show letter
+            setTimeout(() => {
+                transitionScreen.classList.remove('visible');
+                letterSection.classList.add('visible');
+                document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+                
+                // Start typewriter effect
+                setTimeout(() => {
+                    startTypewriterEffect();
+                }, 1000); // Start after a short delay for smooth transition
+            }, 3400); // Slightly before animation ends for a smooth reveal
+        }, 1500); // Menunggu fade out selesai
+    }, 500);
+}
+
+// Typewriter effect for letter content
+function startTypewriterEffect() {
+    const letterTexts = [
+        "Dear Ci Gracia,",
+        "Terima kasih atas dedikasi dan kerja keras Ci Gre selama menjadi bagian dari JKT48. Kontribusi Ci Gre melalui setiap penampilan dan proses yang dijalani telah meninggalkan kesan yang baik dan berarti bagi banyak orang.",
+        "Selamat atas kelulusan Ci Gre. Semoga langkah baru yang Ci Gre tempuh ke depan berjalan dengan baik dan membawa kesuksesan.",
+        "Saya doakan Ci Gre selalu diberikan kesehatan, kelancaran dalam setiap rencana, serta kesempatan yang semakin luas untuk berkembang ke depannya.",
+        "Terima kasih atas semua usaha dan kenangan yang telah diberikan. Semoga Ci Gre selalu diberikan kesehatan, kebahagiaan, dan kesuksesan di mana pun berada.",
+        "From Nars27."
+    ];
+    
+    // Clear letter content
+    letterContent.innerHTML = '';
+    
+    // Process each paragraph with typewriter effect
+    let paragraphIndex = 0;
+    
+    function typeNextParagraph() {
+        if (paragraphIndex >= letterTexts.length) {
+            // All paragraphs have been typed
+            return;
+        }
+        
+        // Create paragraph element
+        const p = document.createElement('p');
+        
+        // Add signature class to the last paragraph
+        if (paragraphIndex === letterTexts.length - 1) {
+            p.classList.add('letter-signature');
+        }
+        
+        // Add cursor initially
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        
+        // Add paragraph and cursor to letter content
+        letterContent.appendChild(p);
+        p.appendChild(cursor);
+        
+        // Typewriter effect for this paragraph
+        const text = letterTexts[paragraphIndex];
+        let charIndex = 0;
+        
+        function typeChar() {
+            if (charIndex < text.length) {
+                // Insert character before cursor
+                p.insertBefore(document.createTextNode(text[charIndex]), cursor);
+                charIndex++;
+                setTimeout(typeChar, 30); // Adjust typing speed here (30ms per character)
+            } else {
+                // Paragraph is complete, remove cursor
+                p.removeChild(cursor);
+                
+                // Move to next paragraph after a short delay
+                paragraphIndex++;
+                setTimeout(typeNextParagraph, 500); // 500ms delay between paragraphs
+            }
+        }
+        
+        // Start typing this paragraph
+        typeChar();
+    }
+    
+    // Start typing the first paragraph
+    typeNextParagraph();
+}
+
+// Continue button (hidden in the new flow)
+continueToLetterBtn.addEventListener('click', () => {
+    letterSection.classList.add('visible');
+    document.getElementById('letter').scrollIntoView({ behavior: 'smooth' });
+    startTypewriterEffect();
+});
+</script>
+</body>
+</html>

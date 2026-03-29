@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Graduation Cici Kapten Gracia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #7B2CBF;
+            --dark-purple: #3C096C;
+            --black: #0A0A0A;
+            --dark-gray: #1A1A1A;
+            --light-gray: #333;
+            --accent-purple: #9D4EDD;
+            --text-light: #E0AAFF;
+            --gradient-purple: linear-gradient(135deg, #7B2CBF 0%, #3C096C 100%);
+            --gradient-accent: linear-gradient(135deg, #9D4EDD 0%, #7B2CBF 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Password Protection Screen */
+        .password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: url('https://picsum.photos/seed/gracia-bg/1920/1080.jpg') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .password-screen::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.7);
+            z-index: -1;
+        }
+
+        .password-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .password-container {
+            background: rgba(26, 26, 26, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border-top: 3px solid var(--accent-purple);
+            margin: 20px auto;
+        }
+
+        .password-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 3px solid var(--accent-purple);
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.4);
+        }
+
+        .password-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .password-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .password-subtitle {
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        .password-input-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            background: rgba(10, 10, 10, 0.3);
+            border: 1px solid var(--dark-purple);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            text-align: center;
+            letter-spacing: 3px;
+            backdrop-filter: blur(5px);
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 2px rgba(157, 78, 221, 0.2);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-purple);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--text-light);
+        }
+
+        .password-button {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .password-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .password-error {
+            color: #ff6b6b;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            min-height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .password-error.show {
+            opacity: 1;
+        }
+
+        .password-hint {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* Virtual Keyboard */
+        .keyboard-container {
+            margin-top: 30px;
+            width: 100%;
+            max-width: 400px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            margin-bottom: 20px;
+        }
+
+        .keyboard-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: rgba(26, 26, 26, 0.85);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .key {
+            padding: 15px;
+            background: var(--dark-gray);
+            border: 1px solid var(--dark-purple);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-accent);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            z-index: -1;
+        }
+
+        .key:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(157, 78, 221, 0.2);
+            border-color: var(--accent-purple);
+        }
+
+        .key:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(157, 78, 221, 0.2);
+        }
+
+        .key.pressed {
+            animation: keyPress 0.3s ease;
+        }
+
+        @keyframes keyPress {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        .key.delete {
+            background: rgba(157, 78, 221, 0.2);
+            grid-column: span 3;
+        }
+
+        .key.delete i {
+            margin-right: 5px;
+        }
+
+        /* Main Content - Initially Hidden */
+        .main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .main-content.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--black); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-purple); border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
+
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://picsum.photos/seed/gracia-bg/1920/1080.jpg') center/cover no-repeat; z-index: -1; }
+        .hero-bg::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 10, 0.687); z-index: 1; }
+        .particles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: -1; }
+        .particle { position: absolute; width: 4px; height: 4px; background: var(--accent-purple); border-radius: 50%; opacity: 0.5; animation: float 15s infinite linear; }
+        @keyframes float { 0% { transform: translateY(100vh) translateX(0); opacity: 0; } 10% { opacity: 0.5; } 90% { opacity: 0.5; } 100% { transform: translateY(-100vh) translateX(100px); opacity: 0; } }
+        .hero-content { text-align: center; max-width: 800px; padding: 0 20px; z-index: 2; }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: fadeInUp 1s ease; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; color: var(--text-light); animation: fadeInUp 1s ease 0.2s; animation-fill-mode: both; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--gradient-accent); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; transition: all 0.3s ease; margin: 0 10px; animation: fadeInUp 1s ease 0.4s; animation-fill-mode: both; border: none; cursor: pointer; }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(157, 78, 221, 0.3); }
+        .btn-outline { background: transparent; border: 2px solid var(--accent-purple); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* About Section - PERUBAHAN BESAR */
+        .about { padding: 100px 50px; background: var(--dark-gray); }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .about-container { display: flex; flex-direction: column; gap: 50px; max-width: 1200px; margin: 0 auto; align-items: center; } /* Tambah align-items: center */
+
+        .about-slider {
+            /* SOLUSI: Berikan slider lebar dan tinggi maksimum yang tetap */
+            width: 450px; /* Lebar tetap */
+            max-width: 90%; /* Responsive */
+            height: 450px; /* Tinggi tetap */
+            max-height: 80vh; /* Responsive untuk layar kecil */
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            background-color: var(--black); /* Latar belakang hitam yang konsisten */
+            margin: 0 auto; /* Pusatkan slider */
+        }
+
+        .slides-container {
+            display: flex;
+            height: 100%;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .slide {
+            /* SOLUSI: Buat gambar menutupi area slider dengan rapi */
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ini adalah kuncinya! Memastikan gambar memenuhi area tanpa distorsi */
+            display: block; /* Hilangkan spasi di bawah gambar */
+        }
+
+        .about-content {
+            flex: 1;
+            max-width: 600px; /* Batasi lebar teks agar mudah dibaca */
+            text-align: center; /* Ratakan teks */
+        }
+
+        .about-content h3 { font-size: 1.8rem; margin-bottom: 20px; color: var(--accent-purple); }
+        .about-content p { line-height: 1.6; margin-bottom: 20px; }
+        .slider-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+        .slider-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); cursor: pointer; transition: all 0.3s ease; }
+        .slider-dot.active { background: var(--accent-purple); }
+        .slider-arrow { width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; }
+        .slider-arrow:hover { background: var(--accent-purple); }
+
+        /* Services Section */
+        .services { padding: 100px 50px; background: var(--black); }
+        .services-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: var(--dark-gray); border-radius: 10px; padding: 30px; text-align: center; transition: all 0.3s ease; border-bottom: 3px solid transparent; }
+        .service-card:hover { transform: translateY(-10px); border-bottom: 3px solid var(--accent-purple); box-shadow: 0 15px 30px rgba(157, 78, 221, 0.2); }
+        .service-icon { font-size: 3rem; color: var(--accent-purple); margin-bottom: 20px; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: var(--text-light); }
+        .service-card p { color: #ccc; line-height: 1.6; }
+
+        /* Portfolio Section */
+        .portfolio { padding: 100px 50px; background: var(--dark-gray); }
+        .portfolio-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .portfolio-item { position: relative; overflow: hidden; border-radius: 10px; height: 250px; cursor: pointer; }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: all 0.5s ease; }
+        .portfolio-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(123, 44, 191, 0.8); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: all 0.3s ease; }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-overlay h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .portfolio-overlay p { margin-bottom: 15px; }
+
+        /* Contact Section */
+        .contact { padding: 100px 50px; background: var(--black); }
+        .contact-container { max-width: 800px; margin: 0 auto; }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 10px; color: var(--text-light); }
+        .form-group input, .form-group textarea { padding: 15px; background: var(--dark-gray); border: none; border-radius: 5px; color: var(--text-light); resize: none; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; box-shadow: 0 0 0 2px var(--accent-purple); }
+        .contact-info { display: flex; justify-content: center; gap: 30px; margin-top: 50px; flex-wrap: wrap; }
+        .contact-info-item { display: flex; align-items: center; gap: 10px; }
+        .contact-info-item i { color: var(--accent-purple); font-size: 1.2rem; }
+
+        /* Footer */
+        footer { padding: 30px 50px; background: var(--dark-gray); text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+        .social-links a { color: var(--text-light); font-size: 1.5rem; transition: all 0.3s ease; }
+        .social-links a:hover { color: var(--accent-purple); transform: translateY(-5px); }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about-container { flex-direction: column; }
+            .contact-info { flex-direction: column; gap: 15px; }
+            .keyboard { gap: 8px; padding: 10px; }
+            .key { padding: 12px; font-size: 1rem; }
+            .password-container { padding: 30px 20px; margin: 10px auto; }
+            .password-title { font-size: 1.5rem; }
+            .password-icon { width: 100px; height: 100px; }
+            
+            /* PERUBAHAN: Slider untuk tablet */
+            .about-slider {
+                width: 350px;
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .password-screen { padding: 10px 0; }
+            .password-container { width: 95%; padding: 20px 15px; }
+            .keyboard-container { margin-top: 20px; margin-bottom: 10px; }
+            .keyboard { gap: 6px; padding: 8px; }
+            .key { padding: 10px; font-size: 0.9rem; }
+            
+            /* PERUBAHAN: Slider untuk mobile */
+            .about-slider {
+                width: 90vw;
+                height: 90vw;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Protection Screen -->
+    <div class="password-screen" id="passwordScreen">
+        <div class="password-container">
+            <div class="password-icon">
+                <img src="https://picsum.photos/seed/gracia-profile/200/200.jpg" alt="Gracia">
+            </div>
+            <h2 class="password-title">Halloo Cici Kapten</h2>
+            <p class="password-subtitle">Masukkan password dulu yaaa 😜</p>
+            <div class="password-input-container">
+                <input type="password" class="password-input" id="passwordInput" placeholder="•••••" maxlength="6" readonly>
+                <i class="password-toggle fas fa-eye" id="passwordToggle"></i>
+            </div>
+            <div class="password-error" id="passwordError">Password salah, coba lagi!</div>
+            <div class="password-hint">Clue: Tanggal Last Show Ci Gracia (271225)</div>
+            
+            <div class="keyboard-container" id="keyboardContainer">
+                <div class="keyboard">
+                    <div class="key" data-value="1">1</div>
+                    <div class="key" data-value="2">2</div>
+                    <div class="key" data-value="3">3</div>
+                    <div class="key" data-value="4">4</div>
+                    <div class="key" data-value="5">5</div>
+                    <div class="key" data-value="6">6</div>
+                    <div class="key" data-value="7">7</div>
+                    <div class="key" data-value="8">8</div>
+                    <div class="key" data-value="9">9</div>
+                    <div class="key delete" data-value="delete"><i class="fas fa-backspace"></i> Hapus</div>
+                    <div class="key" data-value="0">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content - Initially Hidden -->
+    <div class="main-content" id="mainContent">
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="particles" id="particles"></div>
+            <div class="hero-content">
+                <h1>Happy Graduation Cici Kapten Gracia</h1>
+                <p>Senyummu terekam jelas dalam ingatan seperti foto dengan sejuta warna. Namamu Gracia, selalu tersenyum! Sekali lagi? Gracia!</p>
+                <a href="#about" class="btn">Jelajahi Lebih Lanjut</a>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2 class="section-title">Tentang Gracia</h2>
+            <div class="about-container">
+                <div class="about-slider">
+                    <div class="slides-container" id="slidesContainer">
+                        <img src="assets/gracia.jpg" alt="Gracia 1" class="slide">
+                        <img src="assets/f23311a125dc464e13fedc2e32f1ccf9.jpg" alt="Gracia 2" class="slide">
+                        <img src="assets/15f2ae62f1f04c667319a5941e2ea18e.jpg" alt="Gracia 3" class="slide">
+                        <img src="assets/4fb6ef9d438f6f982292c8fdcd995a4e.jpg" alt="Gracia 4" class="slide">
+                        <img src="assets/f920eee020d55f4889902d9c6968f8c1.jpg" alt="Gracia 5" class="slide">
+                    </div>
+                    <div class="slider-controls">
+                        <div class="slider-arrow" id="prevSlide"><i class="fas fa-chevron-left"></i></div>
+                        <div class="slider-dots" id="sliderDots"></div>
+                        <div class="slider-arrow" id="nextSlide"><i class="fas fa-chevron-right"></i></div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h3>Perjalanan yang Menginspirasi</h3>
+                    <p>Selama perjalanan ini, kamu telah menunjukkan dedikasi, kerja keras, dan semangat yang luar biasa. Setiap tantangan yang dihadapi menjadi batu loncatan untuk meraih kesuksesan.</p>
+                    <p>Kini, saatnya untuk merayakan pencapaian luar biasa ini. Semoga ilmu yang didapat menjadi bekal untuk masa depan yang lebih gemilang. Teruslah berkarya dan menginspirasi!</p>
+                    <a href="#services" class="btn">Lihat Selengkapnya</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="services" id="services">
+            <h2 class="section-title">Kisah Sukses</h2>
+            <div class="services-container">
+                <div class="service-card"><div class="service-icon"><i class="fas fa-graduation-cap"></i></div><h3>Pendidikan</h3><p>Perjuangan panjang dalam menempuh pendidikan telah membuahkan hasil manis. Ini adalah awal dari perjalanan baru.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-users"></i></div><h3>Persahabatan</h3><p>Bersama teman-teman, melalui suka dan duka, menciptakan kenangan indah yang akan selalu dikenang.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-trophy"></i></div><h3>Pencapaian</h3><p>Setiap prestasi adalah bukti dari kerja keras dan ketekunan yang tidak pernah menyerah.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-heart"></i></div><h3>Dukungan Keluarga</h3><p>Kasih sayang dan doa dari keluarga menjadi pilar utama dalam meraih mimpi.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-star"></i></div><h3>Masa Depan</h3><p>Pintu menuju masa depan cerah telah terbuka. Waktunya untuk mengejar mimpi yang lebih tinggi.</p></div>
+                <div class="service-card"><div class="service-icon"><i class="fas fa-smile"></i></div><h3>Bahagia Selalu</h3><p>Teruslah tersenyum dan bahagia, karena kamu layak mendapatkan semua kebahagiaan di dunia.</p></div>
+            </div>
+        </section>
+
+        <section class="portfolio" id="portfolio">
+            <h2 class="section-title">Momen Berharga</h2>
+            <div class="portfolio-container">
+                <div class="portfolio-item"><img src="https://picsum.photos/seed/moment1/400/250.jpg" alt="Moment 1"><div class="portfolio-overlay"><h3>Perjuangan Dimulai</h3><p>Langkah pertama memasuki dunia perkuliahan</p><a href="#" class="btn btn-outline">Lihat Detail</a></div></div>
+                <div class="portfolio-item"><img src="https://picsum.photos/seed/moment2/400/250.jpg" alt="Moment 2"><div class="portfolio-overlay"><h3>Teman dan Kenangan</h3><p>Bersama sahabat meniti hari-hari indah</p><a href="#" class="btn btn-outline">Lihat Detail</a></div></div>
+                <div class="portfolio-item"><img src="https://picsum.photos/seed/moment3/400/250.jpg" alt="Moment 3"><div class="portfolio-overlay"><h3>Tugas dan Tantangan</h3><p>Melalui setiap rintangan dengan kepala tegak</p><a href="#" class="btn btn-outline">Lihat Detail</a></div></div>
+                <div class="portfolio-item"><img src="https://picsum.photos/seed/moment4/400/250.jpg" alt="Moment 4"><div class="portfolio-overlay"><h3>Prestasi Membanggakan</h3><p>Bukti kerja keras yang tidak pernah menyerah</p><a href="#" class="btn btn-outline">Lihat Detail</a></div></div>
+                <div class="portfolio-item"><img src="https://picsum.photos/seed/moment5/400/250.jpg" alt="Moment 5"><div class="portfolio-overlay"><h3>Momen Wisuda</h3><p>Puncak dari perjuangan selama bertahun-tahun</p><a href="#" class="btn btn-outline">Lihat Detail</a></div></div>
+                <div class="portfolio-item"><img src="https://picsum.photos/seed/moment6/400/250.jpg" alt="Moment 6"><div class="portfolio-overlay"><h3>Masa Depan Cerah</h3><p>Menuju babak baru dalam kehidupan</p><a href="#" class="btn btn-outline">Lihat Detail</a></div></div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2 class="section-title">Ucapan Selamat</h2>
+            <div class="contact-container">
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group"><label for="name">Nama</label><input type="text" id="name" name="name" required></div>
+                    <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+                    <div class="form-group"><label for="subject">Subjek</label><input type="text" id="subject" name="subject" required></div>
+                    <div class="form-group"><label for="message">Ucapan dan Doa</label><textarea id="message" name="message" rows="5" required></textarea></div>
+                    <button type="submit" class="btn">Kirim Ucapan</button>
+                </form>
+                <div class="contact-info">
+                    <div class="contact-info-item"><i class="fas fa-map-marker-alt"></i><span>Jakarta, Indonesia</span></div>
+                    <div class="contact-info-item"><i class="fas fa-phone-alt"></i><span>+62 812 3456 7890</span></div>
+                    <div class="contact-info-item"><i class="fas fa-envelope"></i><span>gracia@graduation.com</span></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-dribbble"></i></a>
+            </div>
+            <p>&copy; 2023 Happy Graduation Gracia. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Password verification
+        const passwordScreen = document.getElementById('passwordScreen');
+        const mainContent = document.getElementById('mainContent');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordError = document.getElementById('passwordError');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const keyboardContainer = document.getElementById('keyboardContainer');
+        const correctPassword = '271225';
+
+        setTimeout(() => { keyboardContainer.classList.add('visible'); }, 500);
+
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('fa-eye');
+            this.classList.toggle('fa-eye-slash');
+        });
+
+        const keys = document.querySelectorAll('.key');
+        keys.forEach(key => {
+            key.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                this.classList.add('pressed');
+                setTimeout(() => { this.classList.remove('pressed'); }, 300);
+                if (value === 'delete') {
+                    passwordInput.value = passwordInput.value.slice(0, -1);
+                } else {
+                    if (passwordInput.value.length < 6) passwordInput.value += value;
+                }
+                if (passwordInput.value.length === 6) setTimeout(checkPassword, 300);
+            });
+        });
+
+        function checkPassword() {
+            if (passwordInput.value === correctPassword) {
+                passwordScreen.classList.add('hidden');
+                setTimeout(() => { mainContent.classList.add('visible'); initializePage(); }, 500);
+            } else {
+                passwordError.classList.add('show');
+                passwordInput.value = '';
+                setTimeout(() => { passwordError.classList.remove('show'); }, 3000);
+            }
+        }
+
+        function initializePage() {
+            // Image Slider
+            const slidesContainer = document.getElementById('slidesContainer');
+            const slides = document.querySelectorAll('.slide');
+            const dotsContainer = document.getElementById('sliderDots');
+            const prevSlide = document.getElementById('prevSlide');
+            const nextSlide = document.getElementById('nextSlide');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.classList.add('slider-dot');
+                dot.setAttribute('data-index', i);
+                dotsContainer.appendChild(dot);
+            }
+
+            function updateDots() {
+                const dots = document.querySelectorAll('.slider-dot');
+                dots.forEach((dot, index) => {
+                    if (index === currentSlide) dot.classList.add('active');
+                    else dot.classList.remove('active');
+                });
+            }
+
+            function goToSlide(n) {
+                slidesContainer.style.transform = `translateX(-${n * 100}%)`;
+                currentSlide = n;
+                updateDots();
+            }
+
+            prevSlide.addEventListener('click', () => goToSlide((currentSlide - 1 + totalSlides) % totalSlides));
+            nextSlide.addEventListener('click', () => goToSlide((currentSlide + 1) % totalSlides));
+
+            function autoSlide() { goToSlide((currentSlide + 1) % totalSlides); }
+            let slideInterval = setInterval(autoSlide, 5000);
+            const slider = document.querySelector('.about-slider');
+            slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            slider.addEventListener('mouseleave', () => slideInterval = setInterval(autoSlide, 5000));
+            
+            updateDots();
+
+            // Generate particles
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.opacity = Math.random() * 0.5 + 0.2;
+                particlesContainer.appendChild(particle);
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetElement = document.querySelector(this.getAttribute('href'));
+                    if (targetElement) window.scrollTo({ top: targetElement.offsetTop, behavior: 'smooth' });
+                });
+            });
+
+            // Form submission
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                alert(`Terima kasih, ${name}! Ucapan Anda telah terkirim.`);
+                contactForm.reset();
+            });
+
+            // Add animation on scroll
+            const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                });
+            }, observerOptions);
+            document.querySelectorAll('section').forEach(section => observer.observe(section));
+        }
+    </script>
+</body>
+</html>
